@@ -1,83 +1,99 @@
-import React, { useState } from "react";
-import { Card, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Search } from "lucide-react";
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Global News</title>
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+
+<div id="root"></div>
+
+<script>
+const { useState } = React;
 
 const articlesData = [
-  { id: 1, title: "Politik: Neue Reformen beschlossen", category: "Politik", content: "Ausführlicher Artikel über politische Reformen..." },
-  { id: 2, title: "Wirtschaft wächst stärker als erwartet", category: "Wirtschaft", content: "Analyse zur aktuellen Wirtschaftslage..." },
-  { id: 3, title: "Neue KI-Technologie vorgestellt", category: "Technologie", content: "Details zur neuesten KI-Innovation..." },
-  { id: 4, title: "Kulturfestival begeistert Besucher", category: "Kultur", content: "Einblick in das große Kulturfestival..." },
+  { id: 1, title: "Politik: Neue Reformen beschlossen", category: "Politik", content: "Ausführlicher Artikel über politische Reformen mit vielen Details und Analysen." },
+  { id: 2, title: "Wirtschaft wächst stärker als erwartet", category: "Wirtschaft", content: "Analyse zur aktuellen Wirtschaftslage und Prognosen für die Zukunft." },
+  { id: 3, title: "Neue KI-Technologie vorgestellt", category: "Technologie", content: "Details zur neuesten KI-Innovation und ihre Auswirkungen." },
+  { id: 4, title: "Kulturfestival begeistert Besucher", category: "Kultur", content: "Einblick in das große Kulturfestival mit Highlights." },
 ];
 
-export default function NewsWebsite() {
+function NewsWebsite() {
   const [selectedArticle, setSelectedArticle] = useState(null);
   const [category, setCategory] = useState("Alle");
 
-  const filteredArticles =
-    category === "Alle"
-      ? articlesData
-      : articlesData.filter((a) => a.category === category);
+  const filteredArticles = category === "Alle"
+    ? articlesData
+    : articlesData.filter(a => a.category === category);
 
   if (selectedArticle) {
-    return (
-      <div className="p-6 max-w-3xl mx-auto">
-        <Button variant="outline" onClick={() => setSelectedArticle(null)} className="mb-4">
-          ← Zurück
-        </Button>
-        <h1 className="text-3xl font-bold mb-4">{selectedArticle.title}</h1>
-        <p className="text-gray-600">Kategorie: {selectedArticle.category}</p>
-        <div className="mt-6 text-lg leading-relaxed">
-          {selectedArticle.content}
-        </div>
-      </div>
+    return React.createElement("div", { className: "max-w-3xl mx-auto p-6" },
+      React.createElement("button", {
+        onClick: () => setSelectedArticle(null),
+        className: "mb-4 px-4 py-2 bg-gray-200 rounded"
+      }, "← Zurück"),
+
+      React.createElement("h1", { className: "text-3xl font-bold mb-2" }, selectedArticle.title),
+      React.createElement("p", { className: "text-gray-500 mb-6" }, selectedArticle.category),
+      React.createElement("p", { className: "text-lg leading-relaxed" }, selectedArticle.content)
     );
   }
 
-  return (
-    <div className="min-h-screen bg-gray-50 text-gray-900">
-      {/* Header */}
-      <header className="bg-white shadow-sm p-4 flex justify-between items-center">
-        <h1 className="text-2xl font-bold">Global News</h1>
-        <div className="flex items-center gap-2">
-          <Input placeholder="Suche..." className="w-40" />
-          <Button size="icon"><Search size={18} /></Button>
-        </div>
-      </header>
+  return React.createElement("div", null,
 
-      {/* Kategorie Filter */}
-      <div className="p-4 flex gap-2 flex-wrap">
-        {["Alle", "Politik", "Wirtschaft", "Technologie", "Kultur"].map((cat) => (
-          <Button
-            key={cat}
-            variant={category === cat ? "default" : "outline"}
-            onClick={() => setCategory(cat)}
-          >
-            {cat}
-          </Button>
-        ))}
-      </div>
+    // Header
+    React.createElement("header", { className: "bg-white shadow p-4 flex justify-between" },
+      React.createElement("h1", { className: "text-2xl font-bold" }, "Global News"),
+      React.createElement("div", null,
+        React.createElement("input", {
+          placeholder: "Suche...",
+          className: "border p-2 rounded"
+        })
+      )
+    ),
 
-      {/* Artikel Grid */}
-      <section className="p-6 grid md:grid-cols-3 gap-6">
-        {filteredArticles.map((article) => (
-          <Card key={article.id} className="rounded-2xl shadow hover:shadow-lg transition">
-            <CardContent className="p-4">
-              <h3 className="font-semibold mb-2">{article.title}</h3>
-              <p className="text-sm text-gray-500 mb-2">{article.category}</p>
-              <Button onClick={() => setSelectedArticle(article)} className="w-full">
-                Weiterlesen
-              </Button>
-            </CardContent>
-          </Card>
-        ))}
-      </section>
+    // Kategorien
+    React.createElement("div", { className: "p-4 flex gap-2 flex-wrap" },
+      ["Alle", "Politik", "Wirtschaft", "Technologie", "Kultur"].map(cat =>
+        React.createElement("button", {
+          key: cat,
+          onClick: () => setCategory(cat),
+          className: `px-4 py-2 rounded ${category === cat ? 'bg-blue-600 text-white' : 'bg-white border'}`
+        }, cat)
+      )
+    ),
 
-      {/* Footer */}
-      <footer className="bg-white mt-10 p-6 border-t text-center text-sm text-gray-500">
-        © 2026 Global News – Alle Rechte vorbehalten
-      </footer>
-    </div>
+    // Artikel Grid
+    React.createElement("div", { className: "grid md:grid-cols-3 gap-6 p-6" },
+      filteredArticles.map(article =>
+        React.createElement("div", {
+          key: article.id,
+          className: "bg-white rounded-2xl shadow p-4 hover:shadow-lg transition"
+        },
+          React.createElement("h3", { className: "font-semibold mb-2" }, article.title),
+          React.createElement("p", { className: "text-sm text-gray-500 mb-3" }, article.category),
+          React.createElement("button", {
+            onClick: () => setSelectedArticle(article),
+            className: "w-full bg-blue-600 text-white py-2 rounded"
+          }, "Weiterlesen")
+        )
+      )
+    ),
+
+    // Footer
+    React.createElement("footer", { className: "text-center p-6 text-gray-500" },
+      "© 2026 Global News"
+    )
   );
 }
+
+ReactDOM.createRoot(document.getElementById("root")).render(
+  React.createElement(NewsWebsite)
+);
+</script>
+
+</body>
+</html>
